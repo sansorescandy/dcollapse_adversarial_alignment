@@ -1,0 +1,42 @@
+# Shared experimental protocol configuration (Section 4 & Table 4)
+experiment:
+  name: "dimensional_collapse_adversarial_alignment"
+  seed_list: [42, 10, 99, 123, 777, 11, 22, 33, 44, 55]  # n = 10 deterministic seeds
+  deterministic: true
+
+architecture:
+  backbone: "resnet50"
+  pretrained: true
+  bottleneck_dim: 256         # d = 256 representation space Z audited by FFI
+  cdan_random_dim: 1024       # Randomized multilinear projection dimension for CDAN
+
+training:
+  optimizer: "SGD"
+  momentum: 0.9
+  weight_decay: 0.0005        # 5e-4
+  lr_backbone_source: 0.001
+  lr_classifier_source: 0.01
+  lr_adversarial_all: 0.001   # Uniform LR across all modules for DANN and CDAN
+  lr_schedule: "constant"     # Fixed schedule to isolate adversarial gradient effects
+  epochs: 50
+  batch_size: 32
+  num_workers: 4
+
+diagnostics:
+  tau: 0.01                   # Relative threshold for Algorithm 3 (Table 2)
+  eps: 1.0e-8                 # Numerical stability constant for DR and entropy
+  eig_tol: 1.0e-10            # Eigenvalue threshold in Algorithm 1 (Effective Rank)
+
+benchmarks:
+  office31:
+    root_dir: "./data/office31"
+    num_classes: 31
+    domains: ["amazon", "dslr", "webcam"]
+    diffuse_domains: ["amazon"]
+    compact_domains: ["dslr", "webcam"]
+  office_home:
+    root_dir: "./data/office_home"
+    num_classes: 65
+    domains: ["Art", "Clipart", "Product", "Real World"]
+    diffuse_domains: ["Art", "Clipart"]
+    compact_domains: ["Product", "Real World"]
