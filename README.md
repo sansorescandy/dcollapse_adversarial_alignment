@@ -27,24 +27,27 @@ Domain-adversarial alignment methods such as **DANN** and **CDAN** implicitly tr
 ```text
 dcollapse_adversarial_alignment/
 ├── configs/
-│   └── experiment_config.yaml      # Shared hyperparameters (Table 4) & regime definitions
+│   └── experiment_config.yaml          # Shared hyperparameters (Table 4) & regime definitions
 ├── src/
 │   ├── __init__.py
-│   ├── data_loader.py              # Office-31 & Office-Home deterministic DataLoaders
-│   ├── models.py                   # ResNet-50 (d=256 bottleneck), GRL, DANN, and base CDAN
-│   ├── metrics.py                  # Algorithm 1 (erank), Algorithm 2 (DR), FFI, Algorithm 3 (Taxonomy)
-│   ├── trainer.py                  # Training loops, target entropy selection (Eq. 11), oracle tracking
-│   ├── main.py                     # CLI entry point for single task/method/seed runs
-│   ├── office31_results_10seeds.csv          # Per-seed metrics across 6 Office-31 tasks (180 runs)
-│   ├── office_home_results_10seeds.csv       # Per-seed metrics across 12 Office-Home tasks (360 runs)
-│   ├── history_boundary/                     # Optional: 60 epoch-by-epoch CSVs for Figs. 6 & 7
-│   ├── features_office31_npy/                # Optional: 12 boundary feature arrays (d=256) for Figs. 2, 4, 5
-│   └── features_office_home_npy/             # Optional: 12 boundary feature arrays (d=256) for Figs. 8, 9, 10
+│   ├── data_loader.py                  # Office-31 & Office-Home deterministic DataLoaders
+│   ├── models.py                       # ResNet-50 (d=256 bottleneck), GRL, DANN, and base CDAN
+│   ├── metrics.py                      # Algorithm 1 (erank), Algorithm 2 (DR), FFI, Algorithm 3 (Taxonomy)
+│   ├── trainer.py                      # Training loops, target entropy selection (Eq. 11), oracle tracking
+│   ├── main.py                         # CLI entry point for single task/method/seed runs
+│   ├── analysis.py                     # Statistical diagnostics, Spearman, Wilcoxon & Tables 5–12
+│   └── plotting.py                     # Publication-grade figure generator (Figs. 1–10)
+├── results/
+│   ├── office31_results_10seeds.csv    # Per-seed metrics across 6 Office-31 tasks (180 runs)
+│   ├── office_home_results_10seeds.csv # Per-seed metrics across 12 Office-Home tasks (360 runs)
+│   ├── history_boundary/               # Epoch-by-epoch CSVs for boundary convergence plots (Figs. 6 & 7)
+│   ├── features_office31_npy/          # Boundary feature arrays (d=256) for Figs. 2, 4, 5
+│   └── features_office_home_npy/       # Boundary feature arrays (d=256) for Figs. 8, 9, 10
 ├── scripts/
-│   ├── run_experiments.sh          # Full 18-task x 3-method x 10-seed benchmark orchestrator
-│   └── run_ablation.sh             # Threshold sensitivity (tau in {0.005, 0.01, 0.02}) & oracle-gap audit
+│   ├── run_experiments.sh              # Full 18-task x 3-method x 10-seed benchmark orchestrator
+│   └── run_ablation.sh                 # Threshold sensitivity (tau in {0.005, 0.01, 0.02}) & oracle-gap audit
 ├── data/
-│   └── .gitkeep                    # Place office31/ and office_home/ folders here
+│   └── .gitkeep                        # Place office31/ and office_home/ folders here
 ├── .gitignore
 ├── LICENSE
 ├── requirements.txt
@@ -103,7 +106,7 @@ bash scripts/run_experiments.sh
 ### 3. Statistical Analysis & Figures (Tables 5–12 & Figs. 1–10)
 ```bash
 python -m src.analysis --results_dir ./results
-python -m src.plotting --results_dir ./results --logs_dir ./logs --output_dir ./figures --extract_features --ckpt_dir ./checkpoints
+python -m src.plotting --results_dir ./results --output_dir ./figures
 ```
 
 ---
